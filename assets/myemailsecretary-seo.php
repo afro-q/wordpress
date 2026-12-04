@@ -7,14 +7,10 @@
 
 defined('ABSPATH') || exit;
 
-const MES_SEO_DEFAULT_DESCRIPTION = 'My Email Secretary is an AI optimised email client. It summarises your inbox, reads summaries aloud, and schedules playback for whenever you are available.';
+const MES_SEO_DEFAULT_DESCRIPTION = 'My Email Secretary turns your inbox into a short daily audio digest. It reads, sorts and summarises your email so you can listen instead of scroll. Private by default, 14 days free.';
 
 function mes_seo_description(): string
 {
-    if (is_front_page()) {
-        return MES_SEO_DEFAULT_DESCRIPTION;
-    }
-
     if (is_singular()) {
         $post_id = (int) get_queried_object_id();
 
@@ -74,17 +70,20 @@ add_action('wp_head', static function (): void {
             'url'                 => home_url('/'),
             'description'         => $description,
             'applicationCategory' => 'ProductivityApplication',
-            'operatingSystem'     => 'Android',
+            'operatingSystem'     => 'iOS, Android',
             'featureList'         => [
-                'AI email summarisation',
-                'Voice read-back of email summaries',
-                'Scheduling of summary playback',
-                'On-device processing',
+                'Daily audio digest of your inbox',
+                'On-device classification and speech by default',
+                'Opt-in cloud summaries for more detail',
+                'Ask your inbox a question, on the Max plan',
             ],
             'offers'              => [
-                '@type'         => 'Offer',
-                'price'         => '0',
+                '@type'         => 'AggregateOffer',
+                'lowPrice'      => '9.99',
+                'highPrice'     => '24.99',
                 'priceCurrency' => 'USD',
+                'offerCount'    => '2',
+                'description'   => '14-day free trial with full Pro access and no card up front.',
                 'availability'  => 'https://schema.org/PreOrder',
             ],
         ];

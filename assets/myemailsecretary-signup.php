@@ -160,7 +160,7 @@ add_shortcode('myemailsecretary_signup_form', static function (): string {
 
     return sprintf(
         '<div class="mes-signup" id="alpha-tester">%s
-<p class="mes-signup__lede">Alpha testers get the first builds, and a direct line to us about what to fix. No marketing email, ever.</p>
+<p class="mes-signup__lede">One email when your invite is ready. No marketing, ever.</p>
 <form class="mes-signup__form" method="post" action="%s">
 <input type="hidden" name="action" value="mes_signup" />
 <input type="hidden" name="mes_redirect" value="%s" />
@@ -169,7 +169,7 @@ add_shortcode('myemailsecretary_signup_form', static function (): string {
 <label class="mes-signup__label" for="mes-email">Your email</label>
 <div class="mes-signup__row">
 <input type="email" id="mes-email" class="mes-signup__input" name="mes_email" required autocomplete="email" placeholder="you@example.com" />
-<button type="submit" class="mes-signup__button">Sign up</button>
+<button type="submit" class="mes-signup__button">Join the list</button>
 </div>
 <p class="mes-field--hidden" aria-hidden="true"><label for="mes-website">Leave this field empty</label>
 <input type="text" id="mes-website" name="mes_website" tabindex="-1" autocomplete="off" /></p>
@@ -190,9 +190,9 @@ add_shortcode('myemailsecretary_signup_form', static function (): string {
 function mes_cookie_notice_markup(): string
 {
     return '<div class="mes-cookies" id="mes-cookies" role="region" aria-label="Cookie notice" hidden>
-<p><strong>This website uses cookies.</strong> We use cookies to analyze website traffic and optimize your website experience. By accepting our use of cookies, your data will be aggregated with all other user data.</p>
+<p><strong>One cookie, nothing else.</strong> This site stores a single first-party cookie so it can remember that you dismissed this notice. There is no analytics, no advertising tracker, and no third-party request on this page.</p>
 <div class="mes-cookies__actions">
-<button type="button" class="mes-cookies__accept" onclick="document.cookie=\'' . MES_CONSENT_COOKIE . '=accepted;path=/;max-age=' . (MES_CONSENT_MONTHS * 30 * DAY_IN_SECONDS) . ';samesite=lax\';var n=document.getElementById(\'mes-cookies\');n.hidden=true;n.style.display=\'none\';return false;">Accept</button>
+<button type="button" class="mes-cookies__accept" onclick="document.cookie=\'' . MES_CONSENT_COOKIE . '=accepted;path=/;max-age=' . (MES_CONSENT_MONTHS * 30 * DAY_IN_SECONDS) . ';samesite=lax\';var n=document.getElementById(\'mes-cookies\');n.hidden=true;n.style.display=\'none\';return false;">Got it</button>
 <a class="mes-cookies__link" href="' . esc_url(home_url('/privacy-policy/')) . '">Learn more</a>
 </div></div>';
 }
