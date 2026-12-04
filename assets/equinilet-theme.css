@@ -148,3 +148,45 @@ a { text-underline-offset: .18em; }
   .eq-contact-options { gap: 1.25rem !important; }
   .eq-footer .has-text-align-right { text-align: left; }
 }
+
+/* Single posts: double the body-copy width (theme default 645px -> 1290px) and
+   justify paragraphs. Scoped to `.single` (a body class) so pages and the home
+   page keep their own width. */
+.single {
+  --wp--style--global--content-size: 1290px;
+}
+.single .wp-block-post-content p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Single posts: friendlier reading — colour, rhythm and a tighter top gap. */
+
+/* The template adds margin-top on the main group and padding-top on the inner
+   group; together they leave a large gap above the title. Trim both. */
+.single main.wp-block-group { margin-top: 0 !important; }
+.single main > .wp-block-group.alignfull { padding-top: clamp(0.75rem, 2vw, 1.5rem) !important; }
+
+/* More air between blocks. */
+.single .wp-block-post-content > p,
+.single .wp-block-post-content > ul,
+.single .wp-block-post-content > ol { margin-block-start: 1.9rem; }
+.single .wp-block-post-content > h2 { margin-block-start: 3.4rem; }
+.single .wp-block-post-content > h3 { margin-block-start: 2.6rem; }
+
+/* Colour: headings, links, emphasis and list markers. */
+.single .wp-block-post-content h2 { color: #17427a; }
+.single .wp-block-post-content h3 { color: #2d63f0; }
+.single .wp-block-post-content a { color: #2d63f0; }
+.single .wp-block-post-content strong { color: #123a5c; }
+.single .wp-block-post-content ul li::marker { color: #2d63f0; }
+.single .wp-block-post-content .has-large-font-size { color: #3f4f57; }
+
+/* Images break up the text. */
+.single .wp-block-post-content figure.wp-block-image { margin-block: 2.4rem; }
+.single .wp-block-post-content figure.wp-block-image img { border-radius: 8px; }
+.single .wp-block-post-content .wp-element-caption { color: var(--eq-muted); font-size: 0.9rem; text-align: center; }
+
+/* Title colour and a tighter byline gap, so the top reads as one block. */
+.single .wp-block-post-title { color: #17427a; }
+.single .wp-block-post-title + .wp-block-group { margin-bottom: 1.5rem !important; }
