@@ -61,7 +61,7 @@ function mes_i18n_strings(): array
             'Get started' => 'Empezar',
             'Home' => 'Inicio',
             'Early access' => 'Acceso anticipado',
-            'Your inbox, read aloud.' => 'Tu bandeja, leída en voz alta.',
+            'Your inbox, read aloud, interactive.' => 'Tu bandeja, leída en voz alta e interactiva.',
             'Copyright © 2026 My Email Secretary - All Rights Reserved.' => 'Copyright © 2026 My Email Secretary - Todos los derechos reservados.',
             'One email when your invite is ready. No marketing, ever.' => 'Un correo cuando tu invitación esté lista. Nunca marketing.',
             'Your email' => 'Tu correo electrónico',
@@ -81,7 +81,7 @@ function mes_i18n_strings(): array
             'Get started' => 'Commencer',
             'Home' => 'Accueil',
             'Early access' => 'Accès anticipé',
-            'Your inbox, read aloud.' => 'Votre boîte, lue à voix haute.',
+            'Your inbox, read aloud, interactive.' => 'Votre boîte, lue à voix haute et interactive.',
             'Copyright © 2026 My Email Secretary - All Rights Reserved.' => 'Copyright © 2026 My Email Secretary - Tous droits réservés.',
             'One email when your invite is ready. No marketing, ever.' => 'Un courriel quand votre invitation est prête. Aucun marketing, jamais.',
             'Your email' => 'Votre courriel',
@@ -101,7 +101,7 @@ function mes_i18n_strings(): array
             'Get started' => 'Loslegen',
             'Home' => 'Start',
             'Early access' => 'Früher Zugang',
-            'Your inbox, read aloud.' => 'Ihr Posteingang, vorgelesen.',
+            'Your inbox, read aloud, interactive.' => 'Ihr Posteingang, vorgelesen und interaktiv.',
             'Copyright © 2026 My Email Secretary - All Rights Reserved.' => 'Copyright © 2026 My Email Secretary - Alle Rechte vorbehalten.',
             'One email when your invite is ready. No marketing, ever.' => 'Eine E-Mail, wenn Ihre Einladung bereit ist. Kein Marketing, nie.',
             'Your email' => 'Ihre E-Mail-Adresse',
@@ -179,12 +179,15 @@ add_action('template_redirect', static function (): void {
 
 /** Document language, so screen readers and hyphenation follow the page. */
 add_filter('language_attributes', static function (string $output): string {
-    $lang = mes_i18n_current();
-    if ('en' === $lang) {
+    // The copy is British English, so the document language says so rather than
+    // inheriting the en-US WordPress default.
+    $tags = ['en' => 'en-GB', 'es' => 'es', 'fr' => 'fr', 'de' => 'de'];
+    $tag = $tags[mes_i18n_current()] ?? null;
+    if (null === $tag) {
         return $output;
     }
 
-    return preg_replace('/lang="[^"]*"/', 'lang="' . esc_attr($lang) . '"', $output) ?: $output;
+    return preg_replace('/lang="[^"]*"/', 'lang="' . esc_attr($tag) . '"', $output) ?: $output;
 });
 
 /** hreflang set, plus x-default for the English original. */

@@ -1,6 +1,6 @@
 :root {
   --eq-ink: #101b22;
-  --eq-paper: #f4f1e8;
+  --eq-paper: #f8f7f4;
   --eq-lime: #c8f15a;
   --eq-blue: #2d63f0;
   --eq-muted: #657078;
@@ -9,7 +9,7 @@
   --eq-gutter: max(1.5rem, calc((100vw - 1200px) / 2));
 }
 html { scroll-behavior: smooth; }
-body { color: var(--eq-ink); background: #fbfaf6; }
+body { color: var(--eq-ink); background: #fdfdfc; }
 a { text-underline-offset: .18em; }
 
 /* Every band shares one content column so all text starts on the same line. */
@@ -44,7 +44,7 @@ a { text-underline-offset: .18em; }
   margin-right: 0 !important;
 }
 
-.eq-header { padding-top: 1.15rem; padding-bottom: 1.15rem; position: relative; z-index: 20; border-bottom: 1px solid var(--eq-line); background: rgba(251,250,246,.96); }
+.eq-header { padding-top: 1.15rem; padding-bottom: 1.15rem; position: relative; z-index: 20; border-bottom: 1px solid var(--eq-line); background: rgba(253,253,252,.96); }
 .eq-header .wp-block-site-title { font-weight: 700; letter-spacing: -.04em; font-size: 1.55rem; }
 .eq-header .wp-block-site-title a { text-decoration: none; }
 .eq-header .wp-block-navigation { font-size: .92rem; }
@@ -165,7 +165,7 @@ a { text-underline-offset: .18em; }
 /* The template adds margin-top on the main group and padding-top on the inner
    group; together they leave a large gap above the title. Trim both. */
 .single main.wp-block-group { margin-top: 0 !important; }
-.single main > .wp-block-group.alignfull { padding-top: clamp(0.75rem, 2vw, 1.5rem) !important; }
+.single main > .wp-block-group.alignfull { padding-top: clamp(0.75rem, 2vw, 1.5rem) !important; padding-bottom: 0 !important; }
 
 /* More air between blocks. */
 .single .wp-block-post-content > p,
@@ -185,8 +185,59 @@ a { text-underline-offset: .18em; }
 /* Images break up the text. */
 .single .wp-block-post-content figure.wp-block-image { margin-block: 2.4rem; }
 .single .wp-block-post-content figure.wp-block-image img { border-radius: 8px; }
-.single .wp-block-post-content .wp-element-caption { color: var(--eq-muted); font-size: 0.9rem; text-align: center; }
+.single .wp-block-post-content .wp-element-caption { color: var(--eq-muted); font-size: 0.875rem; text-align: center; }
 
 /* Title colour and a tighter byline gap, so the top reads as one block. */
 .single .wp-block-post-title { color: #17427a; }
 .single .wp-block-post-title + .wp-block-group { margin-bottom: 1.5rem !important; }
+
+/* Per-section notes: fit (green), caveat (blue), misfit (red). */
+.single .wp-block-post-content .eq-fit,
+.single .wp-block-post-content .eq-caveat,
+.single .wp-block-post-content .eq-misfit {
+  text-align: left;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid transparent;
+  border-radius: 0 6px 6px 0;
+  /* 10px inset each side, and centred at every viewport width. */
+  box-sizing: border-box;
+  width: calc(100% - 20px);
+  max-width: calc(var(--wp--style--global--content-size) - 20px);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.single .wp-block-post-content .eq-fit { border-left-color: #2f7d4f; background: #f0f8f2; color: #2c4a38; }
+.single .wp-block-post-content .eq-fit strong { color: #1f5d3a; }
+.single .wp-block-post-content .eq-caveat { border-left-color: #2d63f0; background: #f4f7fc; color: #45535b; }
+.single .wp-block-post-content .eq-caveat strong { color: #17427a; }
+.single .wp-block-post-content .eq-misfit { border-left-color: #b23b3b; background: #fdf2f2; color: #5a3232; }
+.single .wp-block-post-content .eq-misfit strong { color: #8f2a2a; }
+
+/* One fixed type scale for the article: 0.875 / 1.25 / 1.6 / 2 / 2.5 rem.
+   Replaces the theme's fluid clamps so every block shares the same sizes. */
+.single .wp-block-post-title { font-size: 2.5rem; }
+.single .wp-block-post-content { font-size: 1.25rem; }
+.single .wp-block-post-content > h2 { font-size: 2rem; }
+.single .wp-block-post-content > h3 { font-size: 1.6rem; }
+.single .wp-block-post-content > p,
+.single .wp-block-post-content > ul,
+.single .wp-block-post-content > ol,
+.single .wp-block-post-content .eq-fit,
+.single .wp-block-post-content .eq-caveat,
+.single .wp-block-post-content .eq-misfit { font-size: 1.25rem; }
+.single .wp-block-post-content .has-large-font-size { font-size: 1.25rem !important; }
+.single .wp-block-post-content .wp-element-caption { font-size: 0.875rem; }
+
+/* Collapse the empty post-terms group that leaves a blank before post navigation. */
+.single .wp-block-post-content + .wp-block-group:not(:has(.wp-block-post-terms)) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-block: 0 !important;
+}
+.single .wp-block-group:has(nav[aria-label="Post navigation"]) { margin-top: 1.5rem !important; margin-bottom: 0 !important; }
+/* Join the post-navigation straight to "More posts" (no stacked padding/margins). */
+.single main > .wp-block-group.alignfull + .wp-block-group { padding-top: 0 !important; margin-block-start: 0 !important; }
+
+/* Compact, centred feature image. */
+.single .wp-block-post-content .eq-figure-compact { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.single .wp-block-post-content .eq-figure-compact img { border-radius: 8px; }
