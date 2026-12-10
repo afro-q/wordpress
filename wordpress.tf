@@ -96,10 +96,9 @@ resource "helm_release" "wordpress" {
   // going to manage ingress ourselves
   values = [
     yamlencode({
-      # The chart defaults to appVersion "7.1.3-apache", which ships PHP 8.3.
-      # Pin the PHP 8.4 build of the same WordPress release instead.
+      # Pin WordPress 7.2.0 on the PHP 8.4 apache build.
       image = {
-        tag = "7.1.3-php8.4-apache"
+        tag = "7.2.0-php8.4-apache"
       }
       # RWO block storage cannot attach to two nodes during a rolling update.
       strategy = {
