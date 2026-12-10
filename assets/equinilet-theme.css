@@ -228,6 +228,15 @@ a { text-underline-offset: .18em; }
 .single .wp-block-post-content .has-large-font-size { font-size: 1.25rem !important; }
 .single .wp-block-post-content .wp-element-caption { font-size: 0.875rem; }
 
+/* Hide the post-tag list the single template renders below the article body.
+   Tags stay assigned for taxonomy; they're just not shown on the post page.
+   This wrapper group (the only sibling after post-content) holds the tag block,
+   so hiding it removes the tag line and its padding without touching the
+   category shown in the "Written by ... in ..." byline above the content. */
+.single .wp-block-post-content + .wp-block-group {
+  display: none;
+}
+
 /* Collapse the empty post-terms group that leaves a blank before post navigation. */
 .single .wp-block-post-content + .wp-block-group:not(:has(.wp-block-post-terms)) {
   padding-top: 0 !important;
