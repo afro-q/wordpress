@@ -108,6 +108,8 @@ resource "helm_release" "wordpress" {
         enabled = false
       }
       settings = {
+        # Largest upload accepted by PHP (upload_max_filesize and post_max_size).
+        maxFileUploadSize = "10M"
         # Injected into wp-config.php via WORDPRESS_CONFIG_EXTRA (eval'd by the official image).
         configExtra = join("\n", [
           "if (!defined('WP_ALLOW_MULTISITE')) { define('WP_ALLOW_MULTISITE', true); }",
@@ -162,6 +164,8 @@ resource "kubernetes_ingress_v1" "wordpress" {
 
     annotations = {
       "cert-manager.io/cluster-issuer" = "letsencrypt-prod"
+      # Match the PHP upload limit; nginx otherwise defaults to 1m.
+      "nginx.ingress.kubernetes.io/proxy-body-size" = "10m"
     }
   }
 
