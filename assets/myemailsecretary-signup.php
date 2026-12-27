@@ -135,8 +135,8 @@ function mes_signup_notice(): string
 {
     $status = isset($_GET['mes']) ? sanitize_key(wp_unslash($_GET['mes'])) : '';
     $messages = [
-        'subscribed' => ['ok', 'You are on the alpha list. We will email you the moment a build is ready for you.'],
-        'exists'     => ['ok', 'That address is already on the alpha list — nothing more to do.'],
+        'subscribed' => ['ok', 'You are on the beta list. We will email you the moment a build is ready for you.'],
+        'exists'     => ['ok', 'That address is already on the beta list — nothing more to do.'],
         'email'      => ['error', 'That email address did not look valid. Please check it and try again.'],
         'throttled'  => ['error', 'Several signups have already come from this connection. Please try again later.'],
         'expired'    => ['error', 'The form session expired. Please submit again.'],

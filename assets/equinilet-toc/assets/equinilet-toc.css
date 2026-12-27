@@ -1,0 +1,105 @@
+/* Sticky right-rail table of contents for selected equinilet.com posts. */
+.eq-toc {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  /* Reserve the right 260px of the 1290px article column for the rail:
+     220px TOC + 40px gap. Text stays aligned to the existing left edge. */
+  body.eq-toc-enabled .entry-content > :not(.eq-toc) {
+    max-width: 1030px !important;
+    margin-left: max(0px, calc((100% - 1290px) / 2)) !important;
+    margin-right: 0 !important;
+  }
+
+  .eq-toc {
+    display: block;
+    position: fixed;
+    top: clamp(5.5rem, 10vh, 8rem);
+    left: calc(50% + 425px);
+    box-sizing: border-box;
+    width: 220px;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    margin: 0 !important;
+    padding: 0 0 0 1rem;
+    border-left: 1px solid var(--eq-line, rgba(16, 27, 34, .16));
+    z-index: 15;
+    font-size: .82rem;
+    line-height: 1.4;
+    text-align: left;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-bar .eq-toc {
+    top: clamp(7.5rem, 12vh, 10rem);
+    max-height: calc(100vh - 10rem);
+  }
+}
+
+.eq-toc__title {
+  margin: 0 0 .75rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--eq-blue, #2d63f0);
+}
+
+.eq-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eq-toc__item {
+  margin: 0;
+}
+
+.eq-toc__item--h3 {
+  padding-left: .85rem;
+}
+
+.eq-toc__item a {
+  display: block;
+  padding: .28rem 0 .28rem .8rem;
+  margin-left: -1rem;
+  border-left: 2px solid transparent;
+  color: var(--eq-muted, #657078);
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.eq-toc__item a:hover {
+  color: var(--eq-ink, #101b22);
+}
+
+.eq-toc__item a.is-active {
+  border-left-color: var(--eq-blue, #2d63f0);
+  color: var(--eq-ink, #101b22);
+  font-weight: 650;
+}
+
+.eq-toc__item a:focus-visible {
+  outline: 2px solid var(--eq-blue, #2d63f0);
+  outline-offset: 2px;
+}
+
+.entry-content h2[id],
+.entry-content h3[id] {
+  scroll-margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-toc__item a {
+    transition: none;
+  }
+}
+
+@media print {
+  .eq-toc {
+    display: none !important;
+  }
+}

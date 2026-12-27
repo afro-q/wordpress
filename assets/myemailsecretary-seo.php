@@ -2,7 +2,7 @@
 /**
  * Plugin Name: My Email Secretary Search Metadata
  * Description: Search metadata, social cards and structured data for the myemailsecretary.com Multisite blog.
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 
 defined('ABSPATH') || exit;
@@ -313,4 +313,26 @@ add_filter('robots_txt', static function (string $output, bool $public): string 
         $output .= "\nSitemap: " . home_url('/wp-sitemap.xml') . "\n";
     }
     return $output;
+}, 10, 2);
+
+/**
+ * Keep the empty /blog/ page out of the core XML sitemap for now. With no
+ * published posts it renders a "nothing was found" message at 200 OK, which
+ * Search Console treats as a Soft 404. The page itself stays live while the
+ * blog is being prepared.
+ */
+add_filter('wp_sitemaps_posts_query_args', static function (array $args, string $post_type): array {
+    if ('page' !== $post_type) {
+        return $args;
+    }
+
+    $blog_page = get_page_by_path('blog', OBJECT, 'page');
+    if ($blog_page instanceof WP_Post) {
+        $args['post__not_in'] = array_values(array_unique(array_merge(
+            (array) ($args['post__not_in'] ?? []),
+            [(int) $blog_page->ID]
+        )));
+    }
+
+    return $args;
 }, 10, 2);

@@ -1,7 +1,5 @@
-/* WordPress 7.2 HTML-escapes CSS punctuation when it prints this Additional
-   CSS. Child combinators therefore use the CSS hex escape \3e (a greater-than
-   sign) and attribute values are unquoted, so the stylesheet survives the
-   escaping intact. */
+/* WordPress 7.2 escapes `>` while printing Additional CSS, so the equinilet-raw-css
+   plugin prints this stylesheet verbatim. Child combinators are written literally. */
 :root {
   --eq-ink: #101b22;
   --eq-paper: #f8f7f4;
@@ -9,8 +7,8 @@
   --eq-blue: #2d63f0;
   --eq-muted: #657078;
   --eq-line: rgba(16,27,34,.16);
-  --eq-col: 1200px;
-  --eq-gutter: max(1.5rem, calc((100vw - 1200px) / 2));
+  --eq-col: 1600px;
+  --eq-gutter: max(1.5rem, calc((100vw - var(--eq-col)) / 2));
 }
 html { scroll-behavior: smooth; }
 body { color: var(--eq-ink); background: #fdfdfc; }
@@ -27,22 +25,22 @@ a { text-underline-offset: .18em; }
   padding-left: var(--eq-gutter) !important;
   padding-right: var(--eq-gutter) !important;
 }
-.eq-header\3e *,
-.eq-hero\3e *,
-.eq-section\3e *,
-.eq-dark-section\3e *,
-.eq-cta\3e *,
-.eq-footer\3e *,
-.eq-page-main\3e .entry-content {
+.eq-header > *,
+.eq-hero > *,
+.eq-section > *,
+.eq-dark-section > *,
+.eq-cta > *,
+.eq-footer > *,
+.eq-page-main > .entry-content {
   max-width: var(--eq-col) !important;
   width: 100%;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 /* Block content inside a band fills the shared column instead of re-centring. */
-.eq-page-main\3e .entry-content\3e *,
-.eq-band\3e *,
-.eq-insight-row\3e * {
+.eq-page-main > .entry-content > *,
+.eq-band > *,
+.eq-insight-row > * {
   max-width: 100% !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
@@ -97,9 +95,9 @@ a { text-underline-offset: .18em; }
 .eq-page-main { padding-top: clamp(3.5rem,8vw,7rem); padding-bottom: clamp(3.5rem,8vw,7rem); }
 .eq-page-main h1 { font-size: clamp(3rem,6vw,5.5rem); line-height: 1; letter-spacing: -.055em; }
 /* Keep body copy readable while staying on the shared left edge. */
-.eq-page-main\3e .entry-content\3e p,
-.eq-page-main\3e .entry-content\3e ul,
-.eq-page-main\3e .entry-content\3e ol { max-width: 72ch !important; }
+.eq-page-main > .entry-content > p,
+.eq-page-main > .entry-content > ul,
+.eq-page-main > .entry-content > ol { max-width: 72ch !important; }
 
 /* Contact page: two side-by-side ways to get in touch. */
 .eq-contact-options { gap: 2rem !important; margin-top: clamp(2.5rem,5vw,4rem) !important; }
@@ -142,13 +140,13 @@ a { text-underline-offset: .18em; }
 
 @media (max-width: 980px) {
   .eq-card-grid { flex-wrap: wrap !important; }
-  .eq-card-grid\3e .wp-block-column { flex-basis: calc(50% - .5rem) !important; flex-grow: 0; }
+  .eq-card-grid > .wp-block-column { flex-basis: calc(50% - .5rem) !important; flex-grow: 0; }
 }
 @media (max-width: 781px) {
   .eq-display { font-size: clamp(2.8rem,14vw,4.2rem) !important; }
   .eq-hero { min-height: auto; }
   .eq-principles { gap: 1.5rem; }
-  .eq-card-grid\3e .wp-block-column { flex-basis: 100% !important; }
+  .eq-card-grid > .wp-block-column { flex-basis: 100% !important; }
   .eq-contact-options { gap: 1.25rem !important; }
   .eq-footer .has-text-align-right { text-align: left; }
 }
@@ -169,14 +167,14 @@ a { text-underline-offset: .18em; }
 /* The template adds margin-top on the main group and padding-top on the inner
    group; together they leave a large gap above the title. Trim both. */
 .single main.wp-block-group { margin-top: 0 !important; }
-.single main\3e .wp-block-group.alignfull { padding-top: clamp(0.75rem, 2vw, 1.5rem) !important; padding-bottom: 0 !important; }
+.single main > .wp-block-group.alignfull { padding-top: clamp(0.75rem, 2vw, 1.5rem) !important; padding-bottom: 0 !important; }
 
 /* More air between blocks. */
-.single .wp-block-post-content\3e p,
-.single .wp-block-post-content\3e ul,
-.single .wp-block-post-content\3e ol { margin-block-start: 1.9rem; }
-.single .wp-block-post-content\3e h2 { margin-block-start: 3.4rem; }
-.single .wp-block-post-content\3e h3 { margin-block-start: 2.6rem; }
+.single .wp-block-post-content > p,
+.single .wp-block-post-content > ul,
+.single .wp-block-post-content > ol { margin-block-start: 1.9rem; }
+.single .wp-block-post-content > h2 { margin-block-start: 3.4rem; }
+.single .wp-block-post-content > h3 { margin-block-start: 2.6rem; }
 
 /* Colour: headings, links, emphasis and list markers. */
 .single .wp-block-post-content h2 { color: #17427a; }
@@ -221,11 +219,11 @@ a { text-underline-offset: .18em; }
    Replaces the theme's fluid clamps so every block shares the same sizes. */
 .single .wp-block-post-title { font-size: 2.5rem; }
 .single .wp-block-post-content { font-size: 1.25rem; }
-.single .wp-block-post-content\3e h2 { font-size: 2rem; }
-.single .wp-block-post-content\3e h3 { font-size: 1.6rem; }
-.single .wp-block-post-content\3e p,
-.single .wp-block-post-content\3e ul,
-.single .wp-block-post-content\3e ol,
+.single .wp-block-post-content > h2 { font-size: 2rem; }
+.single .wp-block-post-content > h3 { font-size: 1.6rem; }
+.single .wp-block-post-content > p,
+.single .wp-block-post-content > ul,
+.single .wp-block-post-content > ol,
 .single .wp-block-post-content .eq-fit,
 .single .wp-block-post-content .eq-caveat,
 .single .wp-block-post-content .eq-misfit { font-size: 1.25rem; }
@@ -253,12 +251,23 @@ a { text-underline-offset: .18em; }
    post-navigation padding that opens a big gap before "Comments", between
    "Comments" and "Leave a Reply", and before "More posts". */
 .single .wp-block-comments { margin-top: 0 !important; margin-bottom: 1.5rem !important; }
-.single .wp-block-comments\3e h2,
+.single .wp-block-comments > h2,
 .single .wp-block-comments .comment-reply-title { margin: 0 0 0.75rem; }
 .single .wp-block-comments .wp-block-post-comments-form { padding-top: 0 !important; padding-bottom: 0 !important; }
 /* Join the post-navigation straight to "More posts" (no stacked padding/margins). */
-.single main\3e .wp-block-group.alignfull + .wp-block-group { padding-top: 0 !important; margin-block-start: 0 !important; }
+.single main > .wp-block-group.alignfull + .wp-block-group { padding-top: 0 !important; margin-block-start: 0 !important; }
 
 /* Compact, centred feature image. */
 .single .wp-block-post-content .eq-figure-compact { max-width: 1000px; margin-left: auto; margin-right: auto; }
 .single .wp-block-post-content .eq-figure-compact img { border-radius: 8px; }
+
+/* Remove the large gap between the article's post-navigation and "More posts".
+   The article wrapper and the More posts group both contribute spacing; the
+   post-navigation keeps its own bottom padding for breathing room. */
+.single main .wp-block-group.alignfull:has(.wp-block-post-title) { padding-bottom: 0 !important; }
+.single main .wp-block-group.alignfull:has(.wp-block-post-title) + .wp-block-group { padding-top: 0 !important; margin-block-start: 0 !important; }
+
+/* The post-navigation wrapper retains its own bottom margin, which stacks on
+   top of the spacing above. Keep the navigation's internal padding but drop
+   the wrapper margin before "More posts". */
+.single main .wp-block-group.is-layout-flow:has(nav) { margin-bottom: 0 !important; }

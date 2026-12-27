@@ -73,6 +73,12 @@ function mes_i18n_strings(): array
             'This site stores a single first-party cookie so it can remember that you dismissed this notice. There is no analytics, no advertising tracker, and no third-party request on this page.' => 'Este sitio guarda una única cookie propia para recordar que has cerrado este aviso. No hay analítica, ni rastreadores publicitarios, ni peticiones a terceros en esta página.',
             'Got it' => 'Entendido',
             'Learn more' => 'Saber más',
+            'You are on the beta list. We will email you the moment a build is ready for you.' => 'Estás en la lista beta. Te escribiremos en cuanto haya una versión lista para ti.',
+            'That address is already on the beta list — nothing more to do.' => 'Esa dirección ya está en la lista beta: no tienes que hacer nada más.',
+            'That email address did not look valid. Please check it and try again.' => 'Esa dirección de correo no parece válida. Revísala e inténtalo de nuevo.',
+            'Several signups have already come from this connection. Please try again later.' => 'Ya se han hecho varios registros desde esta conexión. Inténtalo de nuevo más tarde.',
+            'The form session expired. Please submit again.' => 'La sesión del formulario ha caducado. Envíalo de nuevo.',
+            'Something went wrong saving your signup. Please try again.' => 'Algo ha fallado al guardar tu registro. Inténtalo de nuevo.',
         ],
         'fr' => [
             'Audio demo' => 'Démo audio',
@@ -93,6 +99,12 @@ function mes_i18n_strings(): array
             'This site stores a single first-party cookie so it can remember that you dismissed this notice. There is no analytics, no advertising tracker, and no third-party request on this page.' => 'Ce site stocke un unique cookie interne pour se souvenir que vous avez fermé cet avis. Aucune analyse, aucun traceur publicitaire, aucune requête tierce sur cette page.',
             'Got it' => 'Compris',
             'Learn more' => 'En savoir plus',
+            'You are on the beta list. We will email you the moment a build is ready for you.' => 'Vous êtes sur la liste bêta. Nous vous écrirons dès qu’une version sera prête pour vous.',
+            'That address is already on the beta list — nothing more to do.' => 'Cette adresse est déjà sur la liste bêta — rien de plus à faire.',
+            'That email address did not look valid. Please check it and try again.' => 'Cette adresse e-mail ne semble pas valide. Vérifiez-la et réessayez.',
+            'Several signups have already come from this connection. Please try again later.' => 'Plusieurs inscriptions sont déjà venues de cette connexion. Veuillez réessayer plus tard.',
+            'The form session expired. Please submit again.' => 'La session du formulaire a expiré. Veuillez soumettre à nouveau.',
+            'Something went wrong saving your signup. Please try again.' => 'Une erreur s’est produite lors de l’enregistrement de votre inscription. Veuillez réessayer.',
         ],
         'de' => [
             'Audio demo' => 'Audio-Demo',
@@ -113,6 +125,12 @@ function mes_i18n_strings(): array
             'This site stores a single first-party cookie so it can remember that you dismissed this notice. There is no analytics, no advertising tracker, and no third-party request on this page.' => 'Diese Website speichert ein einziges First-Party-Cookie, um sich zu merken, dass Sie diesen Hinweis geschlossen haben. Keine Analyse, kein Werbetracker, keine Anfrage an Dritte auf dieser Seite.',
             'Got it' => 'Verstanden',
             'Learn more' => 'Mehr erfahren',
+            'You are on the beta list. We will email you the moment a build is ready for you.' => 'Sie sind auf der Beta-Liste. Wir schreiben Ihnen, sobald eine Version für Sie bereit ist.',
+            'That address is already on the beta list — nothing more to do.' => 'Diese Adresse steht bereits auf der Beta-Liste – nichts weiter zu tun.',
+            'That email address did not look valid. Please check it and try again.' => 'Diese E-Mail-Adresse scheint nicht gültig zu sein. Bitte prüfen und erneut versuchen.',
+            'Several signups have already come from this connection. Please try again later.' => 'Von dieser Verbindung sind bereits mehrere Anmeldungen eingegangen. Bitte versuchen Sie es später erneut.',
+            'The form session expired. Please submit again.' => 'Die Formularsitzung ist abgelaufen. Bitte erneut absenden.',
+            'Something went wrong saving your signup. Please try again.' => 'Beim Speichern Ihrer Anmeldung ist etwas schiefgegangen. Bitte versuchen Sie es erneut.',
         ],
     ];
 
